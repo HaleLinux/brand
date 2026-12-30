@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/Hale-Linux/brand"
-	"github.com/Hale-Linux/brand/draw"
+	"github.com/HaleLinux/brand"
+	"github.com/HaleLinux/brand/draw"
 )
 
 //go:embed fonts/Inter-Regular.ttf fonts/Inter-Medium.ttf fonts/Inter-SemiBold.ttf

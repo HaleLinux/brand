@@ -14,9 +14,9 @@ import (
 	"os/exec"
 	"path/filepath"
 
-	"github.com/Hale-Linux/brand/draw"
-	"github.com/Hale-Linux/brand/internal/output"
-	"github.com/Hale-Linux/brand/sky"
+	"github.com/HaleLinux/brand/draw"
+	"github.com/HaleLinux/brand/internal/output"
+	"github.com/HaleLinux/brand/sky"
 )
 
 // Sizes of the wallpapers. Plasma takes the one whose shape and width fit the screen best; with its

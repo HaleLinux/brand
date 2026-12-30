@@ -10,7 +10,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/Hale-Linux/brand/draw"
+	"github.com/HaleLinux/brand/draw"
 )
 
 // Font is an opened TrueType file.

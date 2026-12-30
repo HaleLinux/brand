@@ -14,11 +14,11 @@ import (
 	"slices"
 	"time"
 
-	"github.com/Hale-Linux/brand/internal/avatars"
-	"github.com/Hale-Linux/brand/internal/icons"
-	"github.com/Hale-Linux/brand/internal/logo"
-	"github.com/Hale-Linux/brand/internal/sounds"
-	"github.com/Hale-Linux/brand/internal/wallpaper"
+	"github.com/HaleLinux/brand/internal/avatars"
+	"github.com/HaleLinux/brand/internal/icons"
+	"github.com/HaleLinux/brand/internal/logo"
+	"github.com/HaleLinux/brand/internal/sounds"
+	"github.com/HaleLinux/brand/internal/wallpaper"
 )
 
 type part struct {

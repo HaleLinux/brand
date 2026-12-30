@@ -4,9 +4,9 @@ package sheet
 import (
 	"image"
 
-	"github.com/Hale-Linux/brand"
-	"github.com/Hale-Linux/brand/draw"
-	"github.com/Hale-Linux/brand/typeset"
+	"github.com/HaleLinux/brand"
+	"github.com/HaleLinux/brand/draw"
+	"github.com/HaleLinux/brand/typeset"
 )
 
 // Sheet is a picture that is being laid out.

@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/Hale-Linux/brand/draw"
+	"github.com/HaleLinux/brand/draw"
 )
 
 func TestWidths(t *testing.T) {

@@ -12,7 +12,7 @@ import (
 	"runtime"
 	"sync"
 
-	"github.com/Hale-Linux/brand"
+	"github.com/HaleLinux/brand"
 )
 
 // Mood selects the sky.

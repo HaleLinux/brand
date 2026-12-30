@@ -7,10 +7,10 @@ import (
 	"math"
 	"strings"
 
-	"github.com/Hale-Linux/brand"
-	"github.com/Hale-Linux/brand/draw"
-	"github.com/Hale-Linux/brand/ring"
-	"github.com/Hale-Linux/brand/typeset"
+	"github.com/HaleLinux/brand"
+	"github.com/HaleLinux/brand/draw"
+	"github.com/HaleLinux/brand/ring"
+	"github.com/HaleLinux/brand/typeset"
 )
 
 // Mark is the drawing in a square of Size pixels: a ring of diameter D standing on a line.

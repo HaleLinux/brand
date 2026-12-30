@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Hale-Linux/brand/draw"
-	"github.com/Hale-Linux/brand/internal/logo"
-	"github.com/Hale-Linux/brand/ring"
+	"github.com/HaleLinux/brand/draw"
+	"github.com/HaleLinux/brand/internal/logo"
+	"github.com/HaleLinux/brand/ring"
 )
 
 //go:embed drawings-*.txt names.txt

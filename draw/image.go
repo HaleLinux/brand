@@ -7,7 +7,7 @@ import (
 	"image/png"
 	"math"
 
-	"github.com/Hale-Linux/brand"
+	"github.com/HaleLinux/brand"
 )
 
 // Canvas is a picture in linear light with premultiplied alpha.

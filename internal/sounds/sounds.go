@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/Hale-Linux/brand/internal/output"
+	"github.com/HaleLinux/brand/internal/output"
 )
 
 // Notes of the family: everything is taken from a few tones around D, so any two sounds go together.

@@ -3,7 +3,7 @@ package avatars
 import (
 	"math"
 
-	"github.com/Hale-Linux/brand/sky"
+	"github.com/HaleLinux/brand/sky"
 )
 
 var ivory, bronze = hex(0xF3E9DA), hex(0xC6A06A)

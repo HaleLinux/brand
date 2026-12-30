@@ -3,7 +3,7 @@ package sky
 import (
 	"math"
 
-	"github.com/Hale-Linux/brand"
+	"github.com/HaleLinux/brand"
 )
 
 // cloud is the thin veil that makes ring, glow and sky uneven together, 0 to 1.

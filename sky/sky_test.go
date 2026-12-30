@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/Hale-Linux/brand"
+	"github.com/HaleLinux/brand"
 )
 
 func TestThresholdSpreadsEvenly(t *testing.T) {

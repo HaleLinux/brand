@@ -3,7 +3,7 @@ package avatars
 import (
 	"math"
 
-	"github.com/Hale-Linux/brand/sky"
+	"github.com/HaleLinux/brand/sky"
 )
 
 // balloon drifts through a clear morning.

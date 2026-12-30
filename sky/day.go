@@ -3,7 +3,7 @@ package sky
 import (
 	"math"
 
-	"github.com/Hale-Linux/brand"
+	"github.com/HaleLinux/brand"
 )
 
 // veil is the thin, level cloud of the morning: about 0 on average, 1 is one standard deviation.

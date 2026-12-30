@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Hale-Linux/brand/draw"
+	"github.com/HaleLinux/brand/draw"
 )
 
 func load(t *testing.T) (map[string][]part, map[string]name) {

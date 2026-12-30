@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Hale-Linux/brand/internal/output"
+	"github.com/HaleLinux/brand/internal/output"
 )
 
 const dir = "../../sounds"

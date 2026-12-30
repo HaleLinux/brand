@@ -1,3 +1,3 @@
-module github.com/Hale-Linux/brand
+module github.com/HaleLinux/brand
 
 go 1.27

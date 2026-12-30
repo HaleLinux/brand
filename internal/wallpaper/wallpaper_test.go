@@ -7,8 +7,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/Hale-Linux/brand/internal/output"
-	"github.com/Hale-Linux/brand/sky"
+	"github.com/HaleLinux/brand/internal/output"
+	"github.com/HaleLinux/brand/sky"
 )
 
 const dir = "../../wallpapers"

@@ -6,9 +6,9 @@ import (
 	"image/png"
 	"testing"
 
-	"github.com/Hale-Linux/brand"
-	"github.com/Hale-Linux/brand/draw"
-	"github.com/Hale-Linux/brand/internal/output"
+	"github.com/HaleLinux/brand"
+	"github.com/HaleLinux/brand/draw"
+	"github.com/HaleLinux/brand/internal/output"
 )
 
 func TestFilesAreUpToDate(t *testing.T) {

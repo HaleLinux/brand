@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Hale-Linux/brand"
-	"github.com/Hale-Linux/brand/draw"
+	"github.com/HaleLinux/brand"
+	"github.com/HaleLinux/brand/draw"
 )
 
 // Shape is one part of a drawing: a path that is stroked with a round pen, or filled when Stroke is 0.

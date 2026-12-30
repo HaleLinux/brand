@@ -5,11 +5,11 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/Hale-Linux/brand"
-	"github.com/Hale-Linux/brand/draw"
-	"github.com/Hale-Linux/brand/internal/output"
-	"github.com/Hale-Linux/brand/internal/sheet"
-	"github.com/Hale-Linux/brand/typeset"
+	"github.com/HaleLinux/brand"
+	"github.com/HaleLinux/brand/draw"
+	"github.com/HaleLinux/brand/internal/output"
+	"github.com/HaleLinux/brand/internal/sheet"
+	"github.com/HaleLinux/brand/typeset"
 )
 
 // GenerateSheets writes one contact sheet for each theme.

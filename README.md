@@ -129,8 +129,8 @@ and Memo. Ada has soft tiles with a gradient, Pano flat ones.
 
 * `tiles.txt` lists the programs and their colours, `glyphs.txt` the drawings on them. Every name is also in
   `names.txt`. A program of somebody else never gets a tile; the tests know the difference.
-* At 16 pixels, and up to 22 for places and devices, a program shows its lines: a tile would only be a spot
-  there. Names that end in `-symbolic` are lines in every size. Folders keep their colour in all sizes.
+* At 16 pixels a program shows its lines: a tile would only be a spot there. The printer does so up to 22,
+  because it also stands among the signs of the strip. Names that end in `-symbolic` are lines in every size. Folders keep their colour in all sizes.
 * What has no colour is a link into `Hale`, `Hale-dark`, `Hale-line` or `Hale-line-dark`, whole directories
   where possible, and the dark twins of Ada and Pano link to their day. So the ten themes belong together
   in one directory; none can be copied away alone.

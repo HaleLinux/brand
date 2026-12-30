@@ -95,7 +95,7 @@ func TestSmallAndSymbolicAreLines(t *testing.T) {
 		for path, line := range map[string]bool{
 			"16/apps/org.kde.dolphin.svg": true, "22/apps/org.kde.dolphin.svg": false, "64/apps/org.kde.dolphin.svg": false,
 			"22/apps/org.kde.dolphin-symbolic.svg": true, "64/apps/memo-symbolic.svg": true, "64/apps/memo.svg": false,
-			"22/places/user-trash.svg": true, "32/places/user-trash.svg": false, "22/places/folder-music-symbolic.svg": true,
+			"16/places/user-trash.svg": true, "22/places/user-trash.svg": false, "22/places/folder-music-symbolic.svg": true,
 			"16/places/folder.svg": false, "64/places/hale-start.svg": true, "22/actions/edit-copy.svg": true,
 			"22/devices/printer.svg": true, "64/devices/printer.svg": false, "64/devices/drive-harddisk.svg": true,
 		} {

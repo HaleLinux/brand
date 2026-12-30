@@ -25,7 +25,8 @@ else here is made from it by one Go program, `hale-brand`.
 | `wallpapers/Hale`, `wallpapers/HaleSky`      | wallpapers with a day and a night version; the second without the ring |
 | `wallpapers/Hale{Eclipse,Sea,Ridges,Trails,Frost}` | five more pictures to choose from, each by night and by day |
 | `wallpapers/Hale{Tan,Ada,Pano}`              | the pictures of the desktops Tan, Ada and Pano              |
-| `fonts/schibsted-grotesk`                    | the font of the headings                                    |
+| `fonts/schibsted-grotesk`                    | the font of the headings, and of everything in Tan          |
+| `fonts/figtree`                              | the font of the desktop Pano                                |
 
 Go programs can import `brand` (tokens, contrast), `brand/ring` (the ring in all its states),
 `brand/draw` (paths to pixels), `brand/typeset` (text to paths) and `brand/sky`.
@@ -89,6 +90,12 @@ formula holds with the size of the screen as W and H.
 Headings: Schibsted Grotesk 600 (500 above 60 px), sentence case, slightly tight. Text: Inter
 400/500/600 with tabular figures. Code, paths and the terminal: JetBrains Mono. Sizes come from
 `type`; there are no others. No capitals-only labels.
+
+The desktops Tan and Pano have one font for everything: Schibsted Grotesk and Figtree. The files of
+Figtree 2.001 (400, 500, 600, 700; SIL OFL 1.1, `fonts/OFL-Figtree.txt`) are unchanged from `fonts/ttf` of
+https://github.com/erikdkennedy/figtree at commit `032dfa7fe219ef3a02890d6d3add84eacc9aebfe`; their
+checksums are in `fonts/fonts_test.go`. It has every Turkish letter but not the lira sign ₺, which then
+comes from another font.
 
 ## Words
 

@@ -21,8 +21,9 @@ generate:
 	$(GO) run ./cmd/hale-brand generate
 
 install:
-	install -d $(share)/fonts/schibsted-grotesk $(share)/licenses/hale-brand $(share)/hale/logo $(share)/hale/sky $(share)/hale/avatars $(share)/pixmaps
-	install -m 644 fonts/*.ttf $(share)/fonts/schibsted-grotesk/
+	install -d $(share)/fonts/schibsted-grotesk $(share)/fonts/figtree $(share)/licenses/hale-brand $(share)/hale/logo $(share)/hale/sky $(share)/hale/avatars $(share)/pixmaps
+	install -m 644 fonts/SchibstedGrotesk-*.ttf $(share)/fonts/schibsted-grotesk/
+	install -m 644 fonts/Figtree-*.ttf $(share)/fonts/figtree/
 	install -m 644 fonts/OFL*.txt $(share)/licenses/hale-brand/
 	install -m 644 tokens.json $(share)/hale/
 	install -m 644 logo/*.svg $(share)/hale/logo/

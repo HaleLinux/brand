@@ -20,6 +20,7 @@ else here is made from it by one Go program, `hale-brand`.
 | `icons/hicolor/…/hale.*`, `pixmaps/`         | the logo under the names desktops look for (`LOGO=hale`)    |
 | `icons/Hale`, `icons/Hale-dark`              | icon themes for day and night, on top of Breeze             |
 | `icons/Hale-line`, `icons/Hale-line-dark`    | the same with lines for the programs of others as well      |
+| `icons/Hale-{tan,ada,pano}`, each with `-dark` | coloured icons for the desktops Tan, Ada and Pano, day and night |
 | `sounds/Hale`                                | sound theme                                                 |
 | `wallpapers/Hale`, `wallpapers/HaleSky`      | wallpapers with a day and a night version; the second without the ring |
 | `wallpapers/Hale{Eclipse,Sea,Ridges,Trails,Frost}` | five more pictures to choose from, each by night and by day |
@@ -111,6 +112,24 @@ to all that the normal ones hold. They cannot inherit it: for `edit-copy-symboli
 file of that name from Breeze before it tries `edit-copy` in `Hale`. KDE also tries shorter names inside a theme
 before it asks the next one, so `preferences-system` would answer for `preferences-system-time`; the
 tests see to it that neither pair hides an icon this way and that each program has an icon somewhere.
+
+### Coloured icons
+
+`Hale-tan`, `Hale-ada` and `Hale-pano` are `Hale` with coloured icons for the programs of the system, for
+Hale's own, and for folders; each has a twin for the night with `-dark` at the end. Tan has quiet discs
+of plum or peach with one stroke in the accent, and three discs that are all accent: files, Hale Center
+and Memo. Ada has soft tiles with a gradient, Pano flat ones.
+
+* `tiles.txt` lists the programs and their colours, `glyphs.txt` the drawings on them. Every name is also in
+  `names.txt`. A program of somebody else never gets a tile; the tests know the difference.
+* At 16 pixels, and up to 22 for places and devices, a program shows its lines: a tile would only be a spot
+  there. Names that end in `-symbolic` are lines in every size. Folders keep their colour in all sizes.
+* What has no colour is a link into `Hale`, `Hale-dark`, `Hale-line` or `Hale-line-dark`, whole directories
+  where possible, and the dark twins of Ada and Pano link to their day. So the ten themes belong together
+  in one directory; none can be copied away alone.
+* `hale-start` is the mark in one colour, for a button that opens the menu. All ten themes have it.
+
+`sheets/icons-Hale-{tan,ada,pano}*.png` show them at 96, 64, 48, 32, 22 and 16 pixels.
 
 ## Sounds
 

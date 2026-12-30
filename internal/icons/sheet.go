@@ -42,6 +42,9 @@ func (t Theme) Sheet() (*image.NRGBA, error) {
 	if err != nil {
 		return nil, err
 	}
+	if t.style != "" {
+		return t.styledSheet(all, every)
+	}
 	list := t.names(every)
 	groups := map[string][]string{}
 	shown := map[string]bool{}

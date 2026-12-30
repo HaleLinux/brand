@@ -24,7 +24,27 @@ func (s *Sheet) Box(x, y, w, h float64, c brand.Color) { s.Path(draw.Rect(x, y, 
 
 // Path draws an outline, scaled and moved.
 func (s *Sheet) Path(p draw.Path, scale, x, y float64, c brand.Color) {
-	p = p.Transform(scale, x, y)
+	s.fill(p.Transform(scale, x, y), func(int) ([3]float64, float64) { return c.Linear(), c.Alpha() })
+}
+
+// Shade draws an outline, moved, with a colour for each of its points. What shines through is mixed
+// the way programs mix the parts of an SVG file, not as light.
+func (s *Sheet) Shade(p draw.Path, x, y float64, at func(x, y float64) brand.Color) {
+	s.fill(p.Transform(1, x, y), func(i int) ([3]float64, float64) {
+		c := at(float64(i%s.c.W)+.5-x, float64(i/s.c.W)+.5-y)
+		l := c.Linear()
+		if a := c.Alpha(); a < 1 {
+			for j := range l {
+				under := brand.FromLinear(float64(s.c.Pix[i][j]))
+				l[j] = brand.ToLinear(under + (brand.FromLinear(l[j])-under)*a)
+			}
+		}
+		return l, 1
+	})
+}
+
+// fill asks at for the light and the opacity of every pixel inside the path.
+func (s *Sheet) fill(p draw.Path, at func(i int) ([3]float64, float64)) {
 	lo, hi, ok := p.Bounds()
 	if !ok {
 		return
@@ -36,10 +56,11 @@ func (s *Sheet) Path(p draw.Path, scale, x, y float64, c brand.Color) {
 	}
 	m := draw.NewMask(x1-x0, y1-y0)
 	m.Fill(p.Transform(1, float64(-x0), float64(-y0)))
-	l := c.Linear()
 	for i, a := range m.A {
 		if a != 0 {
-			s.c.Over((y0+i/m.W)*s.c.W+x0+i%m.W, l, float64(a)*c.Alpha())
+			k := (y0+i/m.W)*s.c.W + x0 + i%m.W
+			l, alpha := at(k)
+			s.c.Over(k, l, float64(a)*alpha)
 		}
 	}
 }

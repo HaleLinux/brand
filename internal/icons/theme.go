@@ -1,6 +1,7 @@
 // Package icons makes the icon themes from the tables in this directory: Hale and Hale-dark for the
 // desktop, where programs of other people keep their own icons, and on top of them Hale-line and
-// Hale-line-dark, which draw those as lines too.
+// Hale-line-dark, which draw those as lines too. Hale-tan, Hale-ada and Hale-pano and their dark twins
+// are for the desktops of these names: Hale with coloured icons for its own programs and the folders.
 //
 // The icons are lines on a grid of 24. Every size has its own files, because the line keeps its weight
 // on the screen while the drawing grows. Programs of KDE paint them with the colours of the scheme in
@@ -31,18 +32,26 @@ var sizes = []size{{16, 8, 18, 1.3}, {22, 19, 27, 1.5}, {32, 28, 47, 1.7}, {64, 
 type Theme struct {
 	Name, Inherits, Comment, CommentTR string
 	Mood                               brand.Mood
-	lines                              bool // draws the programs of other people
+	lines                              bool   // draws the programs of other people
+	style                              string // a desktop with coloured icons: tan, ada or pano
+	Dark                               bool
 }
 
 // Themes lists them: dark is the night, the default.
 func Themes() []Theme {
 	t := brand.Load()
-	return []Theme{
-		{"Hale", "breeze,hicolor", "Lines for the day", "Gündüz için çizgiler", t.Moods.Day, false},
-		{"Hale-dark", "breeze-dark,hicolor", "Lines for the night", "Gece için çizgiler", t.Moods.Night, false},
-		{"Hale-line", "Hale,breeze,hicolor", "Lines for the day, for every program", "Gündüz için çizgiler, bütün uygulamalarda", t.Moods.Day, true},
-		{"Hale-line-dark", "Hale-dark,breeze-dark,hicolor", "Lines for the night, for every program", "Gece için çizgiler, bütün uygulamalarda", t.Moods.Night, true},
+	out := []Theme{
+		{Name: "Hale", Inherits: "breeze,hicolor", Comment: "Lines for the day", CommentTR: "Gündüz için çizgiler", Mood: t.Moods.Day},
+		{Name: "Hale-dark", Inherits: "breeze-dark,hicolor", Comment: "Lines for the night", CommentTR: "Gece için çizgiler", Mood: t.Moods.Night, Dark: true},
+		{Name: "Hale-line", Inherits: "Hale,breeze,hicolor", Comment: "Lines for the day, for every program", CommentTR: "Gündüz için çizgiler, bütün uygulamalarda", Mood: t.Moods.Day, lines: true},
+		{Name: "Hale-line-dark", Inherits: "Hale-dark,breeze-dark,hicolor", Comment: "Lines for the night, for every program", CommentTR: "Gece için çizgiler, bütün uygulamalarda", Mood: t.Moods.Night, lines: true, Dark: true},
 	}
+	for _, s := range []struct{ id, title string }{{"tan", "Tan"}, {"ada", "Ada"}, {"pano", "Pano"}} {
+		out = append(out,
+			Theme{Name: "Hale-" + s.id, Inherits: "Hale,breeze,hicolor", Comment: s.title + ", for the day", CommentTR: s.title + ", gündüz için", Mood: t.Moods.Day, style: s.id},
+			Theme{Name: "Hale-" + s.id + "-dark", Inherits: "Hale-dark,breeze-dark,hicolor", Comment: s.title + ", for the night", CommentTR: s.title + ", gece için", Mood: t.Moods.Night, style: s.id, Dark: true})
+	}
+	return out
 }
 
 // names are the ones this theme holds.
@@ -136,6 +145,12 @@ func Generate(dir string) error {
 		return err
 	}
 	for _, t := range Themes() {
+		if t.style != "" {
+			if err := t.generateStyled(dir, all, every); err != nil {
+				return err
+			}
+			continue
+		}
 		list, used := t.names(every), map[string]bool{}
 		d := output.New(dir + "/" + t.Name)
 		for _, n := range slices.Sorted(maps.Keys(list)) {
@@ -153,21 +168,26 @@ func Generate(dir string) error {
 				}
 			}
 		}
-		for _, scale := range []int{2, 3} {
-			for _, s := range sizes {
-				if err := d.Link(fmt.Sprintf("%d@%dx", s.px, scale), fmt.Sprint(s.px)); err != nil {
-					return err
-				}
-			}
-		}
-		if err := d.Write("index.theme", t.index(slices.Sorted(maps.Keys(used)))); err != nil {
-			return err
-		}
-		if err := d.Close(); err != nil {
+		if err := t.finish(d, used); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+// finish adds the directories for dense screens and the index.
+func (t Theme) finish(d *output.Dir, used map[string]bool) error {
+	for _, scale := range []int{2, 3} {
+		for _, s := range sizes {
+			if err := d.Link(fmt.Sprintf("%d@%dx", s.px, scale), fmt.Sprint(s.px)); err != nil {
+				return err
+			}
+		}
+	}
+	if err := d.Write("index.theme", t.index(slices.Sorted(maps.Keys(used)))); err != nil {
+		return err
+	}
+	return d.Close()
 }
 
 // paint draws an icon at the given size, for the contact sheets.

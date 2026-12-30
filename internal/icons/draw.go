@@ -14,7 +14,7 @@ import (
 	"github.com/HaleLinux/brand/ring"
 )
 
-//go:embed drawings-*.txt names.txt
+//go:embed drawings-*.txt names.txt glyphs.txt tiles.txt
 var files embed.FS
 
 // part is one path of a drawing.

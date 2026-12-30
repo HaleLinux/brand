@@ -174,6 +174,7 @@ trash-full: user-trash-full folder-trash
 star: favorites
 workgroup: network-workgroup
 globe: internet-services
+mark: hale-start
 server: network-server server-database certificate-server repository network-server-database
 user: user-identity user 
 mail: mail-message mail-folder-inbox mail-folder-outbox mail-folder-sent
@@ -210,7 +211,7 @@ app-software: org.halelinux.center
 app-monitor: view-process-system utilities-energy-monitor
 app-partition: disk-quota
 app-install: hale-installer org.halelinux.Installer org.halelinux.installer
-memo: memo org.halelinux.Memo org.halelinux.memo
+memo: memo org.halelinux.Memo org.halelinux.memo com.memo.memo_flutter
 clipboard: klipper org.kde.klipper
 app-emoji: face-smile preferences-desktop-emoticons org.kde.plasma.emojier
 app-font: preferences-desktop-font-installer
@@ -226,7 +227,7 @@ globe: applications-internet
 shield: preferences-system-firewall
 page-text: applications-office
 prompt: system-run xorg wayland
-app-settings: applications-system
+app-settings: applications-system org.halelinux.settings
 puzzle: applications-other extension plugins
 grid: applications-all view-app-grid applications-utilities launcher
 person-round: applications-education-language
@@ -235,8 +236,13 @@ library: applications-education
 flag: applications-science
 tag: applications-engineering
 
-# Programs of other people. They keep their own icon; only Hale-line and Hale-line-dark draw them.
+# Programs that bring their own icon, Hale's small ones among them. They keep it; only Hale-line and
+# Hale-line-dark draw them, and the coloured themes those that are in tiles.txt.
 [Lines]
+app-send: org.halelinux.send
+app-space: org.halelinux.space
+app-backup: org.halelinux.backup
+app-steps: org.halelinux.firststeps
 folder: system-file-manager org.kde.dolphin dolphin file-manager Thunar org.gnome.Nautilus
 app-browser: internet-web-browser web-browser firefox org.mozilla.firefox firefox-default
 app-text: accessories-text-editor kwrite org.kde.kwrite kate org.kde.kate

@@ -18,6 +18,10 @@ marble
 multimedia-audio-player
 multimedia-video-player
 org.gnome.Nautilus
+org.halelinux.backup
+org.halelinux.firststeps
+org.halelinux.send
+org.halelinux.space
 org.kde.discover
 org.kde.dolphin
 org.kde.dragonplayer

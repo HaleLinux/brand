@@ -1,0 +1,29 @@
+# What the desktop files of the system call their icons (Hale 0.2.5, those that a menu shows, and the
+# printers, the firewall and the help). Every one of them has a tile in Hale-tan, Hale-ada and Hale-pano.
+Alacritty
+memo
+preferences-system
+systemsettings
+org.halelinux.backup
+hale
+org.halelinux.firststeps
+org.halelinux.send
+org.halelinux.settings
+org.halelinux.space
+ark
+plasmadiscover
+org.kde.dolphin
+gwenview
+accessories-calculator
+hwinfo
+kmenuedit
+kwalletmanager
+kwrite
+okular
+partitionmanager
+utilities-system-monitor
+preferences-desktop-emoticons
+spectacle
+printer
+preferences-system-firewall
+help-browser

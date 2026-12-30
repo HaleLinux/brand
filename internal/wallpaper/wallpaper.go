@@ -50,7 +50,7 @@ func (p Package) Sizes() [][2]int {
 	return Sizes
 }
 
-// Packages lists them: Hale is the default of the desktop.
+// Packages lists them: Hale belongs to the desktop “line”, the last three to the desktops of their name.
 var Packages = []Package{
 	{"Hale", "Hale", "Hale", true, ""},
 	{"HaleSky", "Hale, sky without the ring", "Hale, halkasız gökyüzü", false, ""},
@@ -59,6 +59,9 @@ var Packages = []Package{
 	{"HaleRidges", "Hale, ridges", "Hale, sırtlar", true, sky.Ridges},
 	{"HaleTrails", "Hale, star trails", "Hale, yıldız izi", true, sky.Trails},
 	{"HaleFrost", "Hale, frost", "Hale, ayaz", true, sky.Frost},
+	{"HaleTan", "Hale, Tan", "Hale, Tan", false, sky.Tan},
+	{"HaleAda", "Hale, Ada", "Hale, Ada", false, sky.Ada},
+	{"HalePano", "Hale, Pano", "Hale, Pano", false, sky.Pano},
 }
 
 func (p Package) metadata() ([]byte, error) {

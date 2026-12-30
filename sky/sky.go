@@ -86,6 +86,15 @@ func (s Scene) PaintDeep() *image.RGBA64 {
 
 // colors returns the function that gives the colour of every point, 0 to 255.
 func (s Scene) colors() func(x, y float64) [3]float64 {
+	if desktop := desktops[s.Look]; desktop != nil {
+		paint := desktop(float64(s.W), float64(s.H), s.Mood == Day)
+		return func(x, y float64) (c [3]float64) {
+			for i, v := range paint(x, y) {
+				c[i] = 255 * v
+			}
+			return c
+		}
+	}
 	if s.Look != "" {
 		return s.look()
 	}

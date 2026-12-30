@@ -23,6 +23,7 @@ else here is made from it by one Go program, `hale-brand`.
 | `sounds/Hale`                                | sound theme                                                 |
 | `wallpapers/Hale`, `wallpapers/HaleSky`      | wallpapers with a day and a night version; the second without the ring |
 | `wallpapers/Hale{Eclipse,Sea,Ridges,Trails,Frost}` | five more pictures to choose from, each by night and by day |
+| `wallpapers/Hale{Tan,Ada,Pano}`              | the pictures of the desktops Tan, Ada and Pano              |
 | `fonts/schibsted-grotesk`                    | the font of the headings                                    |
 
 Go programs can import `brand` (tokens, contrast), `brand/ring` (the ring in all its states),
@@ -66,6 +67,21 @@ Center. Text must reach 4.5:1 and rings 3:1 against what is behind them, in both
 
 `approval` is a third palette used by exactly one screen: the one outside the desktop where a person
 approves what the assistant asked for. It is solid bronze so it can never be mistaken for a window.
+
+## The pictures of the three desktops
+
+`HaleTan` is dusk and dawn over the sea, `HaleAda` flowing ribbons, `HalePano` a lake between mountains
+under a moon or a sun. `HaleTan` has the glow of a ring but no ring: the desktop draws its own into it.
+In a picture of the width W and the height H the ring has
+
+    centre  x = W / 2,  y = 0.41778 H        (376 of 900)
+    radius  r = min(0.27778 H, 0.36 W)       (250 of 900; the second counts on upright screens)
+
+`r` is the middle of the line; the horizon lies 1.144 r below the centre. In Go this is `sky.TanRing`.
+Plasma takes the picture whose shape is nearest to the screen, scales it until the screen is full and
+cuts off what is too much on both sides. The packages have 16:9, 16:10, 3:2, 21:9 and 9:16. On screens
+of these shapes, and on narrower ones like 4:3 (they get 3:2 and lose only at the left and right), the
+formula holds with the size of the screen as W and H.
 
 ## Type
 
